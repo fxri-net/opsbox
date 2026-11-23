@@ -6,6 +6,14 @@ outline: [2, 2]
 
 > 完整变更历史以根 `CHANGELOG.md` 为准，本页由 `toolkit release mirror` 自动同步，请勿手改。
 
+## 0.1.10
+
+> 2026-11-23 发布
+
+### 🔧 功能调整
+
+- 本仓 toolkit 用法由 v1 等价替换为 v2（`task` / `release`、`task.dir` 与忽略片段）
+
 ## 0.1.9
 
 > 2026-11-13 发布
