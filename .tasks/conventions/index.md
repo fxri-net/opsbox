@@ -27,4 +27,4 @@
 
 - **载体形态**：本项目采用「条文式」（条文全文落 `common.md`，本载体 `index.md` 只留指针），逐条归属见索引「单一事实源」列。
 - **本项目约定**：单端项目（任务 `scope` 取值仅 `cli`），规范全归 `common`，不设端分册与分类标签分册；分册按需创建，一览见索引「单一事实源」列。
-- **读写与维护**：读面与读写判定、写入归属、语义修订与退休流程一律见 `skills/fxri-plan-to-task/references/conventions-spec.md`，本载体不另述。
+- **读写与维护**：读面与读写判定、写入归属、语义修订与退休流程一律见 `skills/fxri-plan-task/references/conventions-spec.md`，本载体不另述。
