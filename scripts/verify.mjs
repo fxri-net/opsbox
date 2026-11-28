@@ -126,6 +126,7 @@ const steps = [
   // 主题与导航校验只读源文件与模板，不依赖构建产物
   { label: "文档站主题一致（toolkit docs theme check）", run: checkDocsTheme },
   { label: "文档站导航规范（分类 / 命名 / 顶栏）", run: checkDocsNav },
+  { label: "文档站标题与索引一致", run: checkDocsTitles },
   { label: "CLI 冒烟 --help", args: ["dist/cli.js", "--help"] },
   { label: "CLI 冒烟 mysql-recover --help", args: ["dist/cli.js", "mysql-recover", "--help"] },
   { label: "CLI 冒烟 mysql-recover ddl --help", args: ["dist/cli.js", "mysql-recover", "ddl", "--help"] },
@@ -183,6 +184,19 @@ function checkDocsNav() {
     return 0
   }
   return spawnSync("toolkit", ["docs", "nav", "check"], { cwd: root, stdio: "inherit", shell: isWindows }).status ?? 1
+}
+
+/**
+ * 文档站标题与索引：全局 toolkit 可用时执行 docs titles check，未安装时打印跳过。
+ * @return {number} 退出码
+ */
+function checkDocsTitles() {
+  const probe = spawnSync("toolkit", ["docs", "titles", "--help"], { encoding: "utf8", shell: isWindows })
+  if (probe.status !== 0) {
+    console.log("跳过文档站标题检查（未检测到 toolkit docs titles）")
+    return 0
+  }
+  return spawnSync("toolkit", ["docs", "titles", "check"], { cwd: root, stdio: "inherit", shell: isWindows }).status ?? 1
 }
 
 /**
