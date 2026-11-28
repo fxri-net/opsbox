@@ -22,6 +22,10 @@
 | C-4 | 自定运行期产物收口 | 定运行期产物位置时：工具自定产物统一落 `.opsbox/`（可经选项覆盖），Node 生态标准产物保持默认位置 | common | [common.md](./common.md) |
 | C-5 | 对外内容限本仓产品域 | 写对外内容时：只承载本仓产品域内容；镜像同源姊妹项目仅可搬通用工程基础设施，对方的产品内容（AI 协作规则、提交信息规则等）不得镜像 | common | [common.md](./common.md) |
 | C-6 | 任务区不出现参考仓库名 | 写 `.tasks/` 文本时：指称外部仓库一律用通用措辞（接入方仓库 / 被参考仓库 / 姊妹仓），不写实名；依赖包名、命令名等本仓事实照写 | common | [common.md](./common.md) |
+| C-7 | 输出契约 | 写命令输出时：机器可读信封与退出码集中定义，stdout 只放数据、stderr 放诊断 | common | `src/json-output.ts`、`src/__tests__/json-output.test.ts` |
+| C-8 | 安全删除 | 写删除或改名时：统一守卫，限定允许根与受保护根，默认备份，用户可见删除可恢复 | common | `src/project-rename/`、`src/platform/fsx.ts` |
+| C-9 | 路径边界 | 写路径时：单段名校验与真实路径比较，越界告警不静默 | common | `src/project-rename/paths.ts` |
+| C-10 | 测试分层 | 写测试时：核心逻辑单测、CLI 输出契约、交互路径分层覆盖；交互用 mock，真终端场景单列 | common | `src/__tests__/`、`src/*/__tests__/` |
 
 ## 三、用法说明
 
