@@ -22,21 +22,33 @@ features:
   - icon: 🧩
     title: 以能力为单位
     details: 一能力一目录、自注册进单一 CLI 入口；新增能力不动其余代码，命令树按能力自动生长。
+    link: ./guide
+    linkText: 查看完整攻略
   - icon: 🌍
     title: 平台差异只隔离一处
     details: 所有能力默认全平台支持；平台特有操作（停服 / 起服 / 权限复位）收敛进 PlatformAdapter，平台无关核心只写一份。
+    link: ./handbook
+    linkText: 查看实践手册
   - icon: 🗄️
     title: MySQL 库恢复
     details: 重装 MySQL 后，从遗留的数据目录经 SDI 还原建表 DDL，再把孤儿库文件重新挂回实例——两阶段、可预演、可校验。
+    link: ./api
+    linkText: 查看能力 API
   - icon: 📁
     title: 项目目录改名
     details: 目录改名后，把各宿主（IDE / 编辑器）中跟随目录名的关联状态一并迁移到新路径，双趟续迁、可备份可回滚。
+    link: ./api
+    linkText: 查看能力清单
   - icon: ⚙️
     title: 三层配置体系
     details: 全局层 / 项目层 / 本地层分作用域落盘，段级整体覆盖 + 段内字段级浅合并，覆盖链一眼看清。
+    link: ./config
+    linkText: 查看配置说明
   - icon: 🤖
     title: 机器可读输出
     details: 关键命令支持 --format json，机器载荷只走 stdout、诊断提示只走 stderr，统一携带 schemaVersion 锚点供脚本消费。
+    link: ./cli
+    linkText: 查看命令参考
 ---
 
 ## 30 秒上手
