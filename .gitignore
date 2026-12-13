@@ -5,9 +5,6 @@ dist
 local
 coverage
 .eslintcache
-docs/.vitepress/dist
-docs/.vitepress/cache
-docs/.vitepress/.temp
 *.tgz
 .archive.lock
 .opsboxrc.local.json
@@ -18,7 +15,16 @@ docs/.vitepress/.temp
 # 不想改团队 .gitignore 者，可把这些忽略行写进 .git/info/exclude（本地排除、不进版本控制）
 .toolkit/trash/
 .toolkit/backup/
+.toolkit/cache/
 .toolkit/skills.lock
 .toolkit/*.bak
 .toolkitrc.local.json
 .toolkitrc.*.bak
+.tmp-*
+# 第三方工具的本机运行态目录（缓存、记忆等，仅本机有效，不入库）
+.workbuddy/memory/
+
+# @fxri/toolkit docs 忽略片段（VitePress 运行态，不入库）
+docs/.vitepress/cache
+docs/.vitepress/dist
+docs/.vitepress/.temp
