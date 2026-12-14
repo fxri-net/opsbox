@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url"
 // 单一门禁真源：本仓库全部验收步骤由本脚本定义并按序执行，本地与三处 CI（GitHub check / windows、GitLab test）共用同一份清单。
 // 目的：消除「各写一份步骤清单、彼此漂移」的结构性问题，使「本地自检通过、CI 才暴露」在清单层面不可能发生。
 // 本文件不入 npm 包（files 白名单不含 scripts）
+// 参数语义：--full 全量层（忽略改动面与安装裁剪，等价 CI 口径）；--skip-docs 跳过全部文档站步骤（构建 + 校验）；
+// --skip-coverage 单测不带覆盖率门槛；CI 环境变量存在时恒按全量口径执行
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const isWindows = process.platform === "win32"
 
@@ -121,12 +123,9 @@ const steps = [
   { label: "构建", command: "pnpm", args: ["build"] },
   // 文档站构建：VitePress 构建即做内部死链检查，文档改错会让门禁红，与 CI 同源
   { label: "文档站构建（死链检查）", command: "pnpm", args: ["docs:build"], skip: skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、src/、README.md、依赖清单" },
-  // 产物断言依赖上一步的 dist，跳过构建时一并跳过
-  { label: "文档站产物（404 排除站点地图与搜索索引）", run: checkDocsDist, skip: skipDocs ? "--skip-docs" : docsNeeded ? "" : "未触及 docs/、src/、README.md、依赖清单" },
-  // 主题与导航校验只读源文件与模板，不依赖构建产物
-  { label: "文档站主题一致（toolkit docs theme check）", run: checkDocsTheme },
-  { label: "文档站导航规范（分类 / 命名 / 顶栏）", run: checkDocsNav },
-  { label: "文档站标题与索引一致", run: checkDocsTitles },
+  // 文档站校验收敛为单一入口：toolkit docs check 一次覆盖主题 / 导航 / 产物（含 404 排除）/ 标题四项
+  // 产物子项依赖上一步构建，缺产物时由 toolkit 提示跳过；源侧三项与合并前一样恒跑（仅 --skip-docs 整体跳过）
+  { label: "文档站校验（toolkit docs check：主题 / 导航 / 产物 / 标题）", run: checkDocs, skip: skipDocs ? "--skip-docs" : "" },
   { label: "CLI 冒烟 --help", args: ["dist/cli.js", "--help"] },
   { label: "CLI 冒烟 mysql-recover --help", args: ["dist/cli.js", "mysql-recover", "--help"] },
   { label: "CLI 冒烟 mysql-recover ddl --help", args: ["dist/cli.js", "mysql-recover", "ddl", "--help"] },
@@ -161,52 +160,13 @@ function runCaptured(step) {
 }
 
 /**
- * 文档站主题一致性：全局 toolkit 可用时执行 docs theme check，未安装时打印跳过（远程 CI 不依赖该工具）。
+ * 文档站校验（单一入口）：全局 toolkit 可用时执行 docs check（主题 / 导航 / 产物 / 标题四项全量校验），未安装时打印跳过（远程 CI 不依赖该工具）。
  * @return {number} 退出码
  */
-function checkDocsTheme() {
-  const probe = spawnSync("toolkit", ["docs", "theme", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) {
-    console.log("跳过文档站主题检查（未检测到 toolkit docs theme）")
-    return 0
-  }
-  return spawnSync("toolkit", ["docs", "theme", "check"], { cwd: root, stdio: "inherit", shell: isWindows }).status ?? 1
-}
-
-/**
- * 文档站导航规范：全局 toolkit 可用时执行 docs nav check，未安装时打印跳过。
- * @return {number} 退出码
- */
-function checkDocsNav() {
-  const probe = spawnSync("toolkit", ["docs", "nav", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) {
-    console.log("跳过文档站导航检查（未检测到 toolkit docs nav）")
-    return 0
-  }
-  return spawnSync("toolkit", ["docs", "nav", "check"], { cwd: root, stdio: "inherit", shell: isWindows }).status ?? 1
-}
-
-/**
- * 文档站标题与索引：全局 toolkit 可用时执行 docs titles check，未安装时打印跳过。
- * @return {number} 退出码
- */
-function checkDocsTitles() {
-  const probe = spawnSync("toolkit", ["docs", "titles", "--help"], { encoding: "utf8", shell: isWindows })
-  if (probe.status !== 0) {
-    console.log("跳过文档站标题检查（未检测到 toolkit docs titles）")
-    return 0
-  }
-  return spawnSync("toolkit", ["docs", "titles", "check"], { cwd: root, stdio: "inherit", shell: isWindows }).status ?? 1
-}
-
-/**
- * 文档站全量校验：全局 toolkit 可用时执行 docs check（主题 / 导航 / 产物 / 标题），未安装时打印跳过。
- * @return {number} 退出码
- */
-function checkDocsDist() {
+function checkDocs() {
   const probe = spawnSync("toolkit", ["docs", "check", "--help"], { encoding: "utf8", shell: isWindows })
   if (probe.status !== 0) {
-    console.log("跳过文档站产物检查（未检测到 toolkit docs check）")
+    console.log("跳过文档站校验（未检测到 toolkit docs check）")
     return 0
   }
   return spawnSync("toolkit", ["docs", "check"], { cwd: root, stdio: "inherit", shell: isWindows }).status ?? 1

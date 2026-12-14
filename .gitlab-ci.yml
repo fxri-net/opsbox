@@ -28,7 +28,8 @@ test:
     - toolchain:spec
     - toolchain:ensure
   script:
-    - pnpm verify
+    # 文档站构建与校验由 pages 作业的 pnpm docs:build 单独承担，verify 不再重复构建
+    - pnpm verify --skip-docs
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
