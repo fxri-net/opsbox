@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import { DESCRIPTION } from '../../src/about'
 import siteNav from '../site-nav.json'
 import { fxriMarkdownTables } from './theme/markdown-tables'
-import { widthInitHeadEntry } from './theme/width-init'
+import { DEFAULT_WIDTH, widthInitHeadEntry } from './theme/width-init'
 
 // 站点基础路径：默认按 GitHub Pages 子路径 /opsbox/，其他部署场景经 VITEPRESS_BASE 环境变量覆盖
 const base = process.env.VITEPRESS_BASE || '/opsbox/'
@@ -53,6 +53,8 @@ export default defineConfig({
     // 导航与侧栏的唯一真源：docs/site-nav.json（toolkit docs nav check 按同一份数据校验）
     nav: siteNav.nav,
     sidebar: siteNav.sidebar,
+    // 站点默认宽度唯一真源在 width-init，宽度开关与首屏脚本共用同一取值
+    fxri: { defaultWidth: DEFAULT_WIDTH },
     // 本地搜索 + 中文界面文案
     search: {
       provider: 'local',
