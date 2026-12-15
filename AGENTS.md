@@ -52,6 +52,8 @@
 
 发版按以下顺序分步执行，每步产物检查无误后再进行下一步：
 
+> 入口与派生以聚合脚本为准：入口 `pnpm changelog:version`、派生 `pnpm sync:changelog-doc`；下文列的是链路内部步骤，保持原有表述。
+
 1. **消费变更集**：`toolkit release bump`——按 bump 类型合并 `.changeset/` 全部待发布变更集，生成 CHANGELOG 新版本块、升级 `package.json` 版本号并自动做中文语义分组标题格式化；生成后人工检查并按仓库风格润色条目，跑一次 `toolkit release changelog --history` 归一（同组顶层条目逐行相邻、去除多余空行），再执行 `toolkit release mirror` 把根 `CHANGELOG.md` 全量镜像进 `docs/changelog.md`，与版本 / CHANGELOG 改动同批提交；
 2. **门禁校验**：`pnpm verify`——含构建、CLI 冒烟、文档站构建等全部步骤（步骤定义见 `scripts/verify.mjs`）；**任一步失败即中止发版**，不得进入提交、打标签、发布。⚠️ 门禁必须挡在 publish 之前——publish 不可逆（包发出即被使用者安装），而 push 失败重推即可，故关卡设在 publish 前而非推送前；
 3. **提交**：版本与 CHANGELOG 改动单独提交——发版提交是链路内置动作，独立于任务收尾自动提交（即使全局规则开启任务收尾自动提交，发版提交仍按本链路单独执行，不与普通任务收尾混批）；

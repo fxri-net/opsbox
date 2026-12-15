@@ -26,6 +26,7 @@
 | C-8 | 安全删除 | 写删除或改名时：统一守卫，限定允许根与受保护根，默认备份，用户可见删除可恢复 | common | `src/project-rename/`、`src/platform/fsx.ts` |
 | C-9 | 路径边界 | 写路径时：单段名校验与真实路径比较，越界告警不静默 | common | `src/project-rename/paths.ts` |
 | C-10 | 测试分层 | 写测试时：核心逻辑单测、CLI 输出契约、交互路径分层覆盖；交互用 mock，真终端场景单列 | common | `src/__tests__/`、`src/*/__tests__/` |
+| C-11 | 发版入口与派生 | 发版时：入口、派生同步与门禁以 AGENTS.md「发版链路」节为单一真源，技能与工具按此读取，不另写命令 | common | [AGENTS.md](../../AGENTS.md) |
 
 ## 三、用法说明
 
