@@ -3,7 +3,7 @@ layout: home
 # 首页无正文 h1，显式给 title 避免浏览器标签出现「方弦运维工具箱 - 方弦运维工具箱」重复
 title: 跨平台运维能力集
 
-heroAside:
+heroCard:
   component: FxHeroCard
 
 hero:
